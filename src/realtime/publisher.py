@@ -9,7 +9,6 @@ Usage:
     python -m src.realtime.publisher
 
     # Specific environment
-    python -m src.realtime.publisher --env qa
     python -m src.realtime.publisher --env pd
 """
 
@@ -248,8 +247,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Stock Market Pub/Sub Publisher")
     parser.add_argument(
         "--env", default=None,
-        choices=["dv", "qa", "pd"],
-        help="Environment (dv/qa/pd). Defaults to ENV variable or 'dv'.",
+        choices=["dv", "pd"],
+        help="Environment (dv/pd). Defaults to ENV variable or 'dv'.",
     )
     args = parser.parse_args()
 

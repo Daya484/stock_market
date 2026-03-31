@@ -1,7 +1,7 @@
 """
 Environment-aware Configuration Loader.
 
-Merges base.yaml with environment-specific config (dv.yaml / qa.yaml / pd.yaml).
+Merges base.yaml with environment-specific config (dv.yaml / pd.yaml).
 Environment is determined by:
   1. Explicit parameter
   2. ENV environment variable
@@ -11,7 +11,6 @@ Usage:
     from src.utils.config_loader import load_config
 
     config = load_config()                  # uses ENV variable or defaults to "dv"
-    config = load_config(env="qa")          # explicit QA
     config = load_config(env="pd")          # explicit Prod
 """
 
@@ -24,7 +23,7 @@ import yaml
 
 logger = logging.getLogger(__name__)
 
-VALID_ENVS = {"dv", "qa", "pd"}
+VALID_ENVS = {"dv", "pd"}
 CONFIG_DIR = Path(__file__).resolve().parent.parent.parent / "config"
 
 
@@ -47,7 +46,7 @@ def load_config(env: str | None = None, config_dir: str | None = None) -> dict:
     Load merged configuration for the given environment.
 
     Args:
-        env:        Environment name (dv, qa, pd). If None, reads from
+        env:        Environment name (dv, pd). If None, reads from
                     ENV environment variable, defaults to "dv".
         config_dir: Override config directory path.
 

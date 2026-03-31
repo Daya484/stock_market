@@ -6,7 +6,7 @@ and saves as CSV files for batch processing.
 
 Usage:
     python -m src.batch.fetch_historical_data
-    python -m src.batch.fetch_historical_data --env qa
+    python -m src.batch.fetch_historical_data --env pd
     python -m src.batch.fetch_historical_data --env pd --symbols AAPL GOOGL
 """
 
@@ -97,8 +97,8 @@ def fetch_daily_adjusted(api_key: str, symbol: str) -> pd.DataFrame | None:
 
 def main():
     parser = argparse.ArgumentParser(description="Fetch Historical Stock Data")
-    parser.add_argument("--env", default=None, choices=["dv", "qa", "pd"],
-                        help="Environment (dv/qa/pd)")
+    parser.add_argument("--env", default=None, choices=["dv", "pd"],
+                        help="Environment (dv/pd)")
     parser.add_argument("--symbols", nargs="+", default=None,
                         help="Override symbols from config")
     parser.add_argument("--output", default="data/historical",

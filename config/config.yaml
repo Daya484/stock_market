@@ -6,10 +6,9 @@
 # Config files:
 #   config/base.yaml  — Shared defaults
 #   config/dv.yaml    — Dev environment
-#   config/qa.yaml    — QA environment
 #   config/pd.yaml    — Prod environment
 #
 # Usage:
-#   Set ENV=dv|qa|pd via environment variable, or pass --env flag.
+#   Set ENV=dv|pd via environment variable, or pass --env flag.
 #   The loader merges base.yaml + <env>.yaml automatically.
 # ============================================================

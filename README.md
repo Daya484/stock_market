@@ -97,7 +97,7 @@ Stock-Market-Data-Pipeline-GCP/
 ### Prerequisites
 
 - **GCP Account** with billing enabled
-- **3 GCP Projects** (one per environment: dev, qa, prod)
+- **2 GCP Projects** (one per environment: dev, prod)
 - Access to **Cloud Shell** (no local installs needed)
 
 ### Step 1: Setup GCP Project (run in Cloud Shell)
@@ -109,13 +109,10 @@ cd Stock-Market-Data-Pipeline-GCP
 
 # Setup DEV environment (creates all services, IAM, buckets, topics, etc.)
 chmod +x scripts/setup_gcp.sh
-./scripts/setup_gcp.sh your-gcp-project-id-dev dv
-
-# Setup QA
-./scripts/setup_gcp.sh your-gcp-project-id-qa qa
+./scripts/setup_gcp.sh dv-env dv
 
 # Setup PROD
-./scripts/setup_gcp.sh your-gcp-project-id-prod pd
+./scripts/setup_gcp.sh prod-env pd
 ```
 
 This single command enables all APIs, creates the service account with IAM roles, GCS bucket, Pub/Sub topics, BigQuery dataset, Artifact Registry, and Secret Manager.
@@ -132,7 +129,7 @@ echo 'YOUR_API_KEY' | gcloud secrets versions add alpha-vantage-api-key --data-f
 ```bash
 # Deploy to DEV
 chmod +x scripts/deploy.sh
-./scripts/deploy.sh your-gcp-project-id-dev dv
+./scripts/deploy.sh dv-env dv
 ```
 
 This uploads PySpark scripts to GCS, builds the Docker image, deploys Cloud Run, and starts Dataflow.
@@ -141,7 +138,7 @@ This uploads PySpark scripts to GCS, builds the Docker image, deploys Cloud Run,
 
 ```bash
 chmod +x scripts/upload_dag.sh
-./scripts/upload_dag.sh your-gcp-project-id-dev dv stock-pipeline-composer
+./scripts/upload_dag.sh dv-env dv stock-pipeline-composer
 ```
 
 ### Step 5 (Optional): Terraform
@@ -152,7 +149,6 @@ If you prefer Infrastructure as Code:
 cd terraform
 terraform init
 terraform apply -var-file=envs/dv.tfvars    # Dev
-terraform apply -var-file=envs/qa.tfvars    # QA
 terraform apply -var-file=envs/pd.tfvars    # Prod
 ```
 

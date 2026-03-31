@@ -6,7 +6,7 @@ a GCS bucket for downstream batch processing via Dataproc.
 
 Usage:
     python -m src.batch.upload_to_gcs
-    python -m src.batch.upload_to_gcs --env qa --source data/historical
+    python -m src.batch.upload_to_gcs --env pd --source data/historical
     python -m src.batch.upload_to_gcs --env pd --prefix raw/
 """
 
@@ -64,8 +64,8 @@ def upload_directory(
 
 def main():
     parser = argparse.ArgumentParser(description="Upload files to GCS")
-    parser.add_argument("--env", default=None, choices=["dv", "qa", "pd"],
-                        help="Environment (dv/qa/pd)")
+    parser.add_argument("--env", default=None, choices=["dv", "pd"],
+                        help="Environment (dv/pd)")
     parser.add_argument("--source", default="data/historical",
                         help="Local directory or file to upload")
     parser.add_argument("--prefix", default=None,

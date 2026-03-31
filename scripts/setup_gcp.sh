@@ -9,7 +9,6 @@
 #
 # Example:
 #   ./scripts/setup_gcp.sh my-stock-pipeline-dev dv
-#   ./scripts/setup_gcp.sh my-stock-pipeline-qa qa
 #   ./scripts/setup_gcp.sh my-stock-pipeline-prod pd
 # ============================================================
 
@@ -18,7 +17,7 @@ set -euo pipefail
 # ── Validate arguments ─────────────────────────────────────
 if [ $# -lt 2 ]; then
     echo "Usage: $0 <PROJECT_ID> <ENVIRONMENT>"
-    echo "  ENVIRONMENT: dv | qa | pd"
+    echo "  ENVIRONMENT: dv | pd"
     exit 1
 fi
 

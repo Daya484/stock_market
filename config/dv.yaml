@@ -5,7 +5,7 @@
 environment: "dv"
 
 gcp:
-  project_id: "your-gcp-project-id-dev"
+  project_id: "dv-env"
   region: "us-central1"
   zone: "us-central1-a"
 

@@ -1,7 +1,7 @@
 # ============================================================
 # Base Configuration — Shared across all environments
 # ============================================================
-# project_id, bucket, and topic differ per env (dv/qa/pd).
+# project_id, bucket, and topic differ per env (dv/pd).
 # Everything else below is the same across all environments.
 # ============================================================
 

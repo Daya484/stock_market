@@ -2,7 +2,7 @@
 Stock Market Data Pipeline — Cloud Composer (Airflow) DAG.
 
 Environment-aware DAG that reads configuration from the ENV
-Airflow variable (dv / qa / pd).
+Airflow variable (dv / pd).
 
 Orchestrates the full pipeline:
   1. Fetch historical stock data from Alpha Vantage → local CSV
@@ -36,7 +36,7 @@ from airflow.utils.trigger_rule import TriggerRule
 # ============================================================
 # Environment-aware Configuration
 # ============================================================
-# Set the "ENV" Airflow variable to: dv, qa, or pd
+# Set the "ENV" Airflow variable to: dv or pd
 # Only project_id differs between environments.
 # All resource names are identical — isolation is via separate GCP projects.
 # ============================================================
@@ -46,17 +46,12 @@ PIPELINE_ENV = Variable.get("ENV", default_var=os.environ.get("ENV", "dv"))
 # Only project_id, bucket, and topic change per environment
 ENV_CONFIG = {
     "dv": {
-        "project_id": "your-gcp-project-id-dev",
+        "project_id": "dv-env",
         "gcs_bucket": "dv-stock-market-pipeline-bucket",
         "pubsub_topic": "dv-stock-market-ticks",
     },
-    "qa": {
-        "project_id": "your-gcp-project-id-qa",
-        "gcs_bucket": "qa-stock-market-pipeline-bucket",
-        "pubsub_topic": "qa-stock-market-ticks",
-    },
     "pd": {
-        "project_id": "your-gcp-project-id-prod",
+        "project_id": "prod-env",
         "gcs_bucket": "pd-stock-market-pipeline-bucket",
         "pubsub_topic": "pd-stock-market-ticks",
     },
