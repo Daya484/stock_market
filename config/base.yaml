@@ -65,7 +65,7 @@ api:
     - "AMZN"
     - "TSLA"
 
-# ---- Cloud Composer (uncomment when ready) ----
-# composer:
-#   environment_name: "stock-pipeline-composer"
-#   dag_schedule: "0 9 * * 1-5"
+# ---- Cloud Composer ----
+composer:
+  environment_name: "stock-pipeline-composer"
+  dag_schedule: "0 9 * * 1-5"
