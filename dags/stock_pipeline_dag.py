@@ -46,12 +46,12 @@ PIPELINE_ENV = Variable.get("ENV", default_var=os.environ.get("ENV", "dv"))
 # Only project_id, bucket, and topic change per environment
 ENV_CONFIG = {
     "dv": {
-        "project_id": "dv-env",
+        "project_id": "dev-env-491917",
         "gcs_bucket": "dv-stock-market-pipeline-bucket",
         "pubsub_topic": "dv-stock-market-ticks",
     },
     "pd": {
-        "project_id": "prod-env",
+        "project_id": "prod-env-491917",
         "gcs_bucket": "pd-stock-market-pipeline-bucket",
         "pubsub_topic": "pd-stock-market-ticks",
     },
