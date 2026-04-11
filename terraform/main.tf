@@ -471,3 +471,9 @@ resource "google_project_iam_member" "pipeline_sa_user" {
   role    = "roles/iam.serviceAccountUser"
   member  = "serviceAccount:${google_service_account.pipeline_sa.email}"
 }
+
+resource "google_project_iam_member" "pipeline_secret_accessor" {
+  project = var.project_id
+  role    = "roles/secretmanager.secretAccessor"
+  member  = "serviceAccount:${google_service_account.pipeline_sa.email}"
+}
